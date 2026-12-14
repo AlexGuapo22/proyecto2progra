@@ -2,69 +2,64 @@
 
 <!DOCTYPE html>
 
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="es">
 <head runat="server">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title></title>
-    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-
-    <link rel="stylesheet" href="css/style.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Iniciar sesión · Examen Final</title>
+    <link rel="stylesheet" href="css/Site.css" />
 </head>
-<body class="img js-fullheight" style="background-image: url(images/bg.jpg);">
+<body class="login-page">
 
-<section class="ftco-section">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-md-6 text-center mb-5">
-                <h2 class="heading-section">Login #10</h2>
-            </div>
-        </div>
-        <div class="row justify-content-center">
-            <div class="col-md-6 col-lg-4">
-                <div class="login-wrap p-0">
-                    <h3 class="mb-4 text-center">Have an account?</h3>
-                    <form action="#" id="form1" runat="server" class="signin-form">
-                        <div class="form-group">
-                            <asp:TextBox runat="server" ID="txtusuario" CssClass="form-control" TextMode="Email" placeholder="Username"></asp:TextBox>
-                        </div>
-                        <div class="form-group">
-                            <asp:TextBox runat="server" ID="txtcontrasena" CssClass="form-control" placeholder="Password" TextMode="Password"></asp:TextBox>
-                            <span toggle="#password-field" class="fa fa-fw fa-eye field-icon toggle-password"></span>
-                        </div>
-                        <div class="form-group">
-                            <asp:Button runat="server" Text="Ingresar" CssClass="form-control btn btn-primary submit px-3" OnClick="Unnamed1_Click" />
-                        </div>
-                        <div class="form-group d-md-flex">
-                            <div class="w-50">
-                                <label class="checkbox-wrap checkbox-primary">
-                                    Remember Me
-							 
-                                    <input type="checkbox" checked>
-                                    <span class="checkmark"></span>
-                                </label>
-                            </div>
-                            <div class="w-50 text-md-right">
-                                <a href="#" style="color: #fff">Forgot Password</a>
-                            </div>
-                        </div>
-                    </form>
-                    <p class="w-100 text-center">&mdash; Or Sign In With &mdash;</p>
-                    <div class="social d-flex text-center">
-                        <a href="#" class="px-2 py-2 mr-md-1 rounded"><span class="ion-logo-facebook mr-2"></span>Facebook</a>
-                        <a href="#" class="px-2 py-2 ml-md-1 rounded"><span class="ion-logo-twitter mr-2"></span>Twitter</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- Fondo animado (solo decoración) -->
+    <div class="login-fondo" aria-hidden="true">
+        <span class="burbuja b1"></span>
+        <span class="burbuja b2"></span>
+        <span class="burbuja b3"></span>
+        <span class="burbuja b4"></span>
     </div>
-</section>
 
-<script src="js/jquery.min.js"></script>
-<script src="js/popper.js"></script>
-<script src="js/bootstrap.min.js"></script>
-<script src="js/main.js"></script>
+    <main class="login-contenedor">
+        <form id="form1" runat="server" class="login-tarjeta" defaultbutton="btnIngresar">
 
+            <div class="login-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+                    <path d="M6 12v5c3 2 9 2 12 0v-5" />
+                </svg>
+            </div>
+
+            <h1 class="login-titulo">Bienvenido</h1>
+            <p class="login-subtitulo">Inicia sesión para continuar</p>
+
+            <asp:Panel ID="pnlError" runat="server" CssClass="alerta alerta-error" Visible="false" role="alert">
+                <asp:Literal ID="litError" runat="server" />
+            </asp:Panel>
+
+            <div class="campo">
+                <asp:TextBox runat="server" ID="txtusuario" CssClass="campo-input" TextMode="Email"
+                    placeholder=" " autocomplete="username" MaxLength="50" required="required" />
+                <label class="campo-label" for="txtusuario">Correo electrónico</label>
+            </div>
+
+            <div class="campo campo-clave">
+                <asp:TextBox runat="server" ID="txtcontrasena" CssClass="campo-input" TextMode="Password"
+                    placeholder=" " autocomplete="current-password" required="required" />
+                <label class="campo-label" for="txtcontrasena">Contraseña</label>
+                <button type="button" class="ver-clave" id="btnVerClave" aria-label="Mostrar contraseña" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </div>
+
+            <asp:Button runat="server" ID="btnIngresar" Text="Ingresar" CssClass="boton boton-primario boton-bloque" OnClick="btnIngresar_Click" />
+
+            <p class="login-pie">Examen Final · Programación II</p>
+        </form>
+    </main>
+
+    <script src="js/login.js"></script>
 </body>
 </html>

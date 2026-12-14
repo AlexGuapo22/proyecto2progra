@@ -1,35 +1,32 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Inicio.aspx.cs" Inherits="Banco.CapaPresentacion.Inicio" %>
+﻿<%@ Page Title="Inicio · Examen Final" Language="C#" MasterPageFile="~/CapaPresentacion/Site.Master" AutoEventWireup="true" CodeBehind="Inicio.aspx.cs" Inherits="Banco.CapaPresentacion.Inicio" %>
 
-<!DOCTYPE html>
+<asp:Content ID="Cuerpo" ContentPlaceHolderID="cuerpo" runat="server">
 
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <title>Inicio</title>
-        <link rel="stylesheet" type="text/css" href="/css/Estilos.css">
+    <asp:Panel ID="pnlAviso" runat="server" CssClass="alerta alerta-aviso" Visible="false" role="alert">
+        Esa sección es solo para administradores.
+    </asp:Panel>
 
-</head>
-<body>
-    <form id="form1" runat="server">
+    <section class="tarjeta bienvenida">
         <div>
-                       <ul>
-  <li><a class="active" href="inicio.aspx">Inicio </a></li>
-  <li><a href="Clientes.aspx">Clientes</a></li>
-  <li><a href="Preguntas.aspx">Examen</a></li>
-  <li><a href="#contact">Contactos</a></li>
-  <li><a href="#about">Ayuda</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </li>
-</ul>
-            <div>
-            <h2>    <asp:Label ID="lblnombre" runat="server" Text=""></asp:Label> </h2>
-            </div>
-        <div>
-
-            <asp:Image ID="Image1" runat="server" Height="525px" ImageUrl="~/Imagenes/fondos institucionales_Mesa de trabajo 1 copia 4.png" Width="568px" />
+            <h1 class="titulo-pagina"><asp:Label ID="lblnombre" runat="server" /></h1>
+            <p class="texto-suave">Rol: <span class="etiqueta-rol"><asp:Literal ID="litRol" runat="server" /></span></p>
         </div>
-            <div>
-                <asp:ImageButton ID="ImageButton1" runat="server" ImageUrl="~/Imagenes/homeicono.png"  Height="57px" OnClick="ImageButton1_Click" Width="75px" /> 
-            </div>
-    </form>
-</body>
-</html>
+        <asp:Image ID="Image1" runat="server" CssClass="banner" AlternateText=""
+            ImageUrl="~/Imagenes/fondos institucionales_Mesa de trabajo 1 copia 4.png" />
+    </section>
 
+    <section class="rejilla-accesos" aria-label="Accesos rápidos">
+        <a class="tarjeta acceso" href="Preguntas.aspx">
+            <span class="acceso-titulo">Examen</span>
+            <span class="texto-suave">Responda las 20 preguntas y vea su nota al final.</span>
+        </a>
+
+        <asp:PlaceHolder ID="phAdmin" runat="server" Visible="false">
+            <a class="tarjeta acceso" href="Clientes.aspx">
+                <span class="acceso-titulo">Clientes</span>
+                <span class="texto-suave">Administración (solo rol Administrador).</span>
+            </a>
+        </asp:PlaceHolder>
+    </section>
+
+</asp:Content>

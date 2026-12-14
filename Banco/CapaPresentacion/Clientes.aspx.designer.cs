@@ -15,13 +15,15 @@ namespace Banco.CapaPresentacion
     {
 
         /// <summary>
-        /// Control form1.
+        /// Control pnlMensaje.
         /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlForm form1;
+        protected global::System.Web.UI.WebControls.Panel pnlMensaje;
+
+        /// <summary>
+        /// Control litMensaje.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Literal litMensaje;
+
 
         /// <summary>
         /// Control GridView1.
