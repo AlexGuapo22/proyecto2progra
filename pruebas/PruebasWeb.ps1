@@ -45,7 +45,7 @@ function Estado($url) {
 
 # Devuelve el primer trozo de JavaScript que encuentre en la página ('' si no hay)
 function JavaScript($html) {
-    $m = [regex]::Match($html, '(?s).{0,80}(<script|javascript:|onclick=|onkeypress=|onchange=|WebForm_|__doPostBack).{0,120}')
+    $m = [regex]::Match($html, '(?s).{0,80}(<script|javascript:|onclick=|onkeypress=|onchange=|WebForm_|__doPostBack).{0,120}', 'IgnoreCase')
     if ($m.Success) { Write-Host "  JavaScript encontrado: $($m.Value)" ; return $m.Value }
     return ''
 }
