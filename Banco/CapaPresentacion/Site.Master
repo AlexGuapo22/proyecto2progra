@@ -20,7 +20,7 @@
             <div class="barra-interior">
                 <a class="marca" href="<%: ResolveUrl("~/CapaPresentacion/Inicio.aspx") %>">Examen Final</a>
 
-                <!-- Menú de celular sin JavaScript: la casilla abre y cierra el menú -->
+                <%-- Menú de celular sin JavaScript: la casilla abre y cierra el menú --%>
                 <input type="checkbox" id="menu-abierto" class="menu-casilla" />
                 <label for="menu-abierto" class="menu-boton" aria-label="Abrir menú">
                     <span></span><span></span><span></span>
