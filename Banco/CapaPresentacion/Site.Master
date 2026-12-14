@@ -1,4 +1,4 @@
-<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Banco.CapaPresentacion.Site" %>
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Banco.CapaPresentacion.Site" %>
 
 <!DOCTYPE html>
 
@@ -12,12 +12,15 @@
 </head>
 <body class="app">
     <form id="form1" runat="server">
+        <%-- Sin JavaScript: "Cerrar sesión" es un botón normal. Este botón desactivado va primero
+             para que la tecla Enter no envíe el formulario por accidente (por ejemplo, en el examen). --%>
+        <button type="submit" disabled="disabled" hidden="hidden" aria-hidden="true" tabindex="-1"></button>
 
         <header class="barra">
             <div class="barra-interior">
                 <a class="marca" href="<%: ResolveUrl("~/CapaPresentacion/Inicio.aspx") %>">Examen Final</a>
 
-                <!-- Menú de celular sin JavaScript: la casilla abre y cierra el menú -->
+                <%-- Menú de celular sin JavaScript: la casilla abre y cierra el menú --%>
                 <input type="checkbox" id="menu-abierto" class="menu-casilla" />
                 <label for="menu-abierto" class="menu-boton" aria-label="Abrir menú">
                     <span></span><span></span><span></span>
@@ -35,7 +38,7 @@
                     <div class="menu-usuario">
                         <span class="usuario-nombre"><asp:Literal ID="litNombre" runat="server" /></span>
                         <span class="etiqueta-rol"><asp:Literal ID="litRol" runat="server" /></span>
-                        <asp:LinkButton ID="lnkSalir" runat="server" CssClass="boton boton-salir" OnClick="lnkSalir_Click" CausesValidation="false">Cerrar sesión</asp:LinkButton>
+                        <asp:Button ID="lnkSalir" runat="server" CssClass="boton boton-salir" Text="Cerrar sesión" OnClick="lnkSalir_Click" CausesValidation="false" UseSubmitBehavior="true" />
                     </div>
                 </nav>
             </div>

@@ -42,7 +42,7 @@ namespace Banco.CapaPresentacion
         /// <summary>
         /// Control lnkSalir.
         /// </summary>
-        protected global::System.Web.UI.WebControls.LinkButton lnkSalir;
+        protected global::System.Web.UI.WebControls.Button lnkSalir;
 
         /// <summary>
         /// Control cuerpo.
