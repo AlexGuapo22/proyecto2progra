@@ -6,14 +6,13 @@ Aplicación web (ASP.NET Web Forms, C#, .NET Framework 4.7.2) con inicio de sesi
 ## Contenido
 
  ExamenFinal.sql | Script de la base de datos: tablas, procedimientos, preguntas y respuestas |
- Banco.slnx | Solución para abrir en Visual Studio |
+ ExamenFinalProgra.slnx | Solución para abrir en Visual Studio |
  Banco/| Proyecto web |
  Banco/Login.aspx | Inicio de sesión principal |
  Banco/CapaPresentacion/ | Páginas de la aplicación |
  Banco/CapaLogica/ | Conexión y lógica (usuarios, examen, clientes) |
  Banco/CapaDatos/ | Clases de datos |
- Banco/css, scss, js,fonts,images,Imagenes| Estilos, scripts e imágenes |
- Banco/index.html | Plantilla estática de inicio de sesión, sin conexión a la base |
+ Banco/css, Imagenes | Estilos e imágenes (el sitio no usa JavaScript) |
  Banco/Web.config | Configuración y cadena de conexión |
 
 ### Páginas (CapaPresentacion)
@@ -26,7 +25,7 @@ Aplicación web (ASP.NET Web Forms, C#, .NET Framework 4.7.2) con inicio de sesi
 - Menu.aspx: redirige a Inicio (el menú ahora está en Site.Master).
 - Clientes.aspx: administración de clientes, solo para el rol Administrador (la tabla todavía no existe, ver Pendientes).
 
-Todos los estilos están en una sola hoja externa: `css/Site.css` (login con animaciones, menú adaptable a celular y examen).
+Todos los estilos están en una sola hoja externa: `css/Site.css` (login con animaciones, menú adaptable a celular y examen). Las animaciones son solo CSS: el sitio no usa JavaScript.
 
 ## Base de datos
 
@@ -51,8 +50,22 @@ Requisitos: Visual Studio con desarrollo web de ASP.NET, SQL Server (por ejemplo
 
    Las claves del script están en texto plano solo para poder cargarlas. En el primer inicio de sesión, la aplicación las cambia por un hash PBKDF2 (SHA-256 con sal), así que en la tabla ya no queda la clave legible.
 
-4. En Banco/Web.config, cambie CURLING\SQLEXPRESS por el nombre de su servidor.
-5. Abra Banco.slnx, marque Login.aspx como página de inicio y ejecute.
+4. En Banco/Web.config, si su servidor no es .\SQLEXPRESS, cambie ese nombre por el de su servidor.
+5. Abra ExamenFinalProgra.slnx y ejecute. El sitio abre directamente Login.aspx (está configurado en Web.config).
+
+## Pruebas en Windows
+
+Cada vez que se sube un cambio a GitHub, `.github/workflows/compilar.yml` prueba el proyecto en Windows (pestaña **Actions** del repositorio):
+
+1. Compila el proyecto con MSBuild (el mismo compilador de Visual Studio) y compila todas las páginas ASPX.
+2. Crea la base con `ExamenFinal.sql` en SQL Server LocalDB.
+3. Levanta el sitio en IIS Express y corre `pruebas/PruebasWeb.ps1`: login con maria y sofia, menú según el rol, examen completo (nota 100 con todas correctas), botón Anterior y cerrar sesión.
+
+Para correr la misma prueba en una computadora con Windows (con la base Examen ya creada):
+
+```
+powershell -ExecutionPolicy Bypass -File pruebas\PruebasWeb.ps1 -Servidor ".\SQLEXPRESS"
+```
 
 ## Uso
 Inicie sesión, seleccione Examen en el menú, responda las preguntas y pulse **Finalizar Examen**. Las preguntas sin contestar cuentan como incorrectas. La nota es el porcentaje de aciertos.

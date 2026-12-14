@@ -189,36 +189,16 @@ a {
     margin-top: 20px;
 }
 
-/* ---------- 3. Login ---------- */
+/* ---------- 3. Login (solo CSS, sin JavaScript) ---------- */
 .login-page {
     min-height: 100vh;
     overflow-x: hidden;
-    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #0ea5e9 100%);
-    background-size: 200% 200%;
-    animation: degradado 14s ease infinite;
+    /* Fondo institucional de la Universidad Hispanoamericana con un velo azul */
+    background:
+        linear-gradient(135deg, rgba(30, 58, 138, 0.78) 0%, rgba(29, 78, 216, 0.62) 55%, rgba(14, 165, 233, 0.55) 100%),
+        url("../Imagenes/fondo-login.jpg") center / cover no-repeat fixed,
+        var(--primario-oscuro);
 }
-
-/* Burbujas que flotan detrás de la tarjeta */
-.login-fondo {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.burbuja {
-    position: absolute;
-    bottom: -160px;
-    display: block;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.12);
-    animation: subir 18s linear infinite;
-}
-
-.b1 { left: 8%;  width: 120px; height: 120px; animation-duration: 16s; }
-.b2 { left: 30%; width: 60px;  height: 60px;  animation-duration: 12s; animation-delay: 3s; }
-.b3 { left: 65%; width: 180px; height: 180px; animation-duration: 22s; animation-delay: 1s; }
-.b4 { left: 85%; width: 80px;  height: 80px;  animation-duration: 14s; animation-delay: 6s; }
 
 .login-contenedor {
     position: relative;
@@ -234,13 +214,13 @@ a {
     max-width: 400px;
     padding: 36px 28px 28px;
     text-align: center;
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, 0.97);
     border-radius: 20px;
     box-shadow: 0 30px 60px rgba(15, 23, 42, 0.35);
     animation: entrar 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* Se sacude cuando el servidor devuelve un error */
+/* Se sacude cuando el servidor devuelve un error (la clase la pone Login.aspx.cs) */
 .login-tarjeta.con-error {
     animation: entrar 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both, sacudir 0.45s ease 0.7s;
 }
@@ -262,12 +242,13 @@ a {
 .login-titulo {
     margin: 0;
     color: var(--primario-oscuro);
-    font-size: 1.75rem;
+    font-size: 1.6rem;
+    line-height: 1.25;
     animation: aparecer 0.6s ease 0.2s both;
 }
 
 .login-subtitulo {
-    margin: 4px 0 24px;
+    margin: 6px 0 24px;
     color: var(--texto-suave);
     animation: aparecer 0.6s ease 0.3s both;
 }
@@ -277,21 +258,29 @@ a {
     animation: aparecer 0.3s ease both;
 }
 
-/* Campo con etiqueta flotante */
+/* Campo con su etiqueta arriba */
 .campo {
-    position: relative;
     margin-bottom: 18px;
     text-align: left;
-    animation: aparecer 0.6s ease both;
+    animation: aparecer 0.6s ease 0.4s both;
 }
 
-.campo       { animation-delay: 0.4s; }
-.campo-clave { animation-delay: 0.5s; }
+.campo + .campo {
+    animation-delay: 0.5s;
+}
+
+.campo-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--texto);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
 
 .campo-input {
     width: 100%;
-    height: 54px;
-    padding: 20px 14px 6px;
+    height: 48px;
+    padding: 10px 14px;
     color: var(--texto);
     font: inherit;
     background: #f8fafc;
@@ -300,8 +289,8 @@ a {
     transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.campo-clave .campo-input {
-    padding-right: 48px;
+.campo-input::placeholder {
+    color: #94a3b8;
 }
 
 .campo-input:focus {
@@ -311,61 +300,11 @@ a {
     box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.15);
 }
 
-.campo-label {
-    position: absolute;
-    top: 16px;
-    left: 15px;
-    color: var(--texto-suave);
-    pointer-events: none;
-    transition: top 0.2s ease, font-size 0.2s ease, color 0.2s ease;
-}
-
-/* La etiqueta sube cuando el campo tiene foco o texto */
-.campo-input:focus + .campo-label,
-.campo-input:not(:placeholder-shown) + .campo-label {
-    top: 6px;
-    color: var(--primario);
-    font-size: 0.75rem;
-    font-weight: 600;
-}
-
-.ver-clave {
-    position: absolute;
-    top: 50%;
-    right: 6px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    color: var(--texto-suave);
-    background: transparent;
-    border: 0;
-    border-radius: 8px;
-    cursor: pointer;
-    transform: translateY(-50%);
-}
-
-.ver-clave:hover,
-.ver-clave[aria-pressed="true"] {
-    color: var(--primario);
-}
-
 .login-tarjeta .boton-primario {
-    position: relative;
     height: 50px;
     margin-top: 6px;
     font-size: 1.05rem;
     animation: aparecer 0.6s ease 0.6s both;
-}
-
-/* Estado "cargando" mientras el servidor responde */
-.boton.cargando {
-    pointer-events: none;
-    opacity: 0.85;
-    background-image: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
-    background-size: 200% 100%;
-    animation: brillo 1s linear infinite;
 }
 
 .login-pie {
@@ -395,22 +334,6 @@ a {
 @keyframes latir {
     0%, 100% { transform: scale(1); }
     50%      { transform: scale(1.06); }
-}
-
-@keyframes subir {
-    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
-    10%  { opacity: 1; }
-    100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
-}
-
-@keyframes degradado {
-    0%, 100% { background-position: 0% 50%; }
-    50%      { background-position: 100% 50%; }
-}
-
-@keyframes brillo {
-    from { background-position: 200% 0; }
-    to   { background-position: -200% 0; }
 }
 
 /* ---------- 4. Página maestra: barra y menú ---------- */
@@ -862,9 +785,5 @@ a {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
-    }
-
-    .burbuja {
-        display: none;
     }
 }
