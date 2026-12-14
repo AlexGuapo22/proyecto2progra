@@ -1,24 +1,15 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Notafinal.aspx.cs" Inherits="Banco.CapaPresentacion.Notafinal" %>
+﻿<%@ Page Title="Nota final · Examen Final" Language="C#" MasterPageFile="~/CapaPresentacion/Site.Master" AutoEventWireup="true" CodeBehind="Notafinal.aspx.cs" Inherits="Banco.CapaPresentacion.Notafinal" %>
 
-<!DOCTYPE html>
+<asp:Content ID="Cuerpo" ContentPlaceHolderID="cuerpo" runat="server">
+    <section class="tarjeta nota">
+        <h1 class="titulo-pagina">Nota final</h1>
+        <p class="texto-suave">Su nota final es:</p>
+        <p class="nota-valor"><asp:Label ID="lblNotaFinal" runat="server" /></p>
+        <p class="texto-suave">de 100 puntos</p>
 
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <title></title>
-</head>
-<body>
-    <form id="form1" runat="server">
-        <div>
-           <h1>Nota Final</h1>
-            <br />
+        <div class="acciones">
+            <a class="boton boton-secundario" href="Inicio.aspx">Volver al inicio</a>
+            <a class="boton boton-primario" href="Preguntas.aspx">Repetir examen</a>
         </div>
-        
-        <div>
-            <label>Su nota final es:</label>
-            <asp:Label ID="lblNotaFinal" runat="server" Text="Label"></asp:Label>
-
-        </div>
-    </form>
-</body>
-</html>
+    </section>
+</asp:Content>

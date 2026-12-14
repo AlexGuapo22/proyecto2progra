@@ -1,27 +1,17 @@
-﻿using Banco.CapaDatos;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
+﻿using System;
 
 namespace Banco.CapaPresentacion
 {
-    public partial class Inicio : System.Web.UI.Page
+    public partial class Inicio : PaginaPrivada
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            lblnombre.Text = CapaDatos.cls_usuarios.GetNombre();
-        }
+            lblnombre.Text = "Bienvenido, " + Server.HtmlEncode(Usuario.Nombre);
+            litRol.Text = Server.HtmlEncode(Usuario.Rol);
+            phAdmin.Visible = Usuario.EsAdministrador;
 
-        protected void ImageButton1_Click(object sender, ImageClickEventArgs e)
-        {
-            cls_usuarios.SetNombre("");
-            cls_usuarios.correo = "";
-            cls_usuarios.clave = "";
-
-            Response.Redirect("WebForm1.aspx");
+            // Llega aquí cuando un estudiante intenta abrir una página de administración
+            pnlAviso.Visible = Request.QueryString["acceso"] == "denegado";
         }
     }
 }

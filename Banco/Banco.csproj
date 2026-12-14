@@ -73,7 +73,7 @@
     <Content Include="CapaPresentacion\Menu.aspx" />
     <Content Include="CapaPresentacion\Notafinal.aspx" />
     <Content Include="CapaPresentacion\Preguntas.aspx" />
-    <Content Include="CapaPresentacion\WebForm1.aspx" />
+    <Content Include="CapaPresentacion\Site.Master" />
     <Content Include="css\bootstrap.min.css" />
     <Content Include="css\bootstrap\mixins\_border-radius.css" />
     <Content Include="css\bootstrap\mixins\_reset-text.css" />
@@ -82,8 +82,7 @@
     <Content Include="css\bootstrap\mixins\_visibility.css" />
     <Content Include="css\bootstrap\utilities\_stretched-link.css" />
     <Content Include="css\bootstrap\_media.css" />
-    <Content Include="css\Estilos.css" />
-    <Content Include="css\Preguntas.css" />
+    <Content Include="css\Site.css" />
     <Content Include="css\style.css" />
     <Content Include="Imagenes\fondos institucionales_Mesa de trabajo 1 copia 4.png" />
     <Content Include="Imagenes\homeicono.png" />
@@ -91,6 +90,7 @@
     <Content Include="index.html" />
     <Content Include="js\bootstrap.min.js" />
     <Content Include="js\jquery.min.js" />
+    <Content Include="js\login.js" />
     <Content Include="js\main.js" />
     <Content Include="js\popper.js" />
     <Content Include="Login.aspx" />
@@ -100,6 +100,16 @@
     <Compile Include="CapaDatos\Cls_Preguntas.cs" />
     <Compile Include="CapaDatos\Cls_Respuetas.cs" />
     <Compile Include="CapaDatos\cls_usuarios.cs" />
+    <Compile Include="CapaDatos\UsuarioSesion.cs" />
+    <Compile Include="CapaLogica\Seguridad.cs" />
+    <Compile Include="CapaPresentacion\PaginaPrivada.cs" />
+    <Compile Include="CapaPresentacion\Site.Master.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\Site.Master.designer.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
     <Compile Include="CapaLogica\Cliente_Logica.cs" />
     <Compile Include="CapaLogica\DBconn.cs" />
     <Compile Include="CapaDatos\cls_cliente.cs" />
@@ -141,13 +151,6 @@
     </Compile>
     <Compile Include="CapaPresentacion\Preguntas.aspx.designer.cs">
       <DependentUpon>Preguntas.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="CapaPresentacion\WebForm1.aspx.cs">
-      <DependentUpon>WebForm1.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="CapaPresentacion\WebForm1.aspx.designer.cs">
-      <DependentUpon>WebForm1.aspx</DependentUpon>
     </Compile>
     <Compile Include="Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>

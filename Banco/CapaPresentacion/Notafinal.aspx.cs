@@ -9,7 +9,7 @@ using Banco.CapaDatos;
 
 namespace Banco.CapaPresentacion
 {
-    public partial class Notafinal : System.Web.UI.Page
+    public partial class Notafinal : PaginaPrivada
     {
         protected void Page_Load(object sender, EventArgs e)
         {

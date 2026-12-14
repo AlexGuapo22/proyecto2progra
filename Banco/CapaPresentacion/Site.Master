@@ -1,0 +1,50 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Banco.CapaPresentacion.Site" %>
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Examen Final</title>
+    <link rel="stylesheet" href="~/css/Site.css" />
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+<body class="app">
+    <form id="form1" runat="server">
+
+        <header class="barra">
+            <div class="barra-interior">
+                <a class="marca" href="<%: ResolveUrl("~/CapaPresentacion/Inicio.aspx") %>">Examen Final</a>
+
+                <!-- Menú de celular sin JavaScript: la casilla abre y cierra el menú -->
+                <input type="checkbox" id="menu-abierto" class="menu-casilla" />
+                <label for="menu-abierto" class="menu-boton" aria-label="Abrir menú">
+                    <span></span><span></span><span></span>
+                </label>
+
+                <nav class="menu" aria-label="Menú principal">
+                    <ul>
+                        <li><a href="<%: ResolveUrl("~/CapaPresentacion/Inicio.aspx") %>" class="<%: Activo("Inicio.aspx") %>">Inicio</a></li>
+                        <li><a href="<%: ResolveUrl("~/CapaPresentacion/Preguntas.aspx") %>" class="<%: Activo("Preguntas.aspx") %>">Examen</a></li>
+                        <asp:PlaceHolder ID="phAdmin" runat="server" Visible="false">
+                            <li><a href="<%: ResolveUrl("~/CapaPresentacion/Clientes.aspx") %>" class="<%: Activo("Clientes.aspx") %>">Clientes</a></li>
+                        </asp:PlaceHolder>
+                    </ul>
+
+                    <div class="menu-usuario">
+                        <span class="usuario-nombre"><asp:Literal ID="litNombre" runat="server" /></span>
+                        <span class="etiqueta-rol"><asp:Literal ID="litRol" runat="server" /></span>
+                        <asp:LinkButton ID="lnkSalir" runat="server" CssClass="boton boton-salir" OnClick="lnkSalir_Click" CausesValidation="false">Cerrar sesión</asp:LinkButton>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <main class="contenido">
+            <asp:ContentPlaceHolder ID="cuerpo" runat="server" />
+        </main>
+
+    </form>
+</body>
+</html>

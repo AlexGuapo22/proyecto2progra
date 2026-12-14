@@ -1,22 +1,13 @@
-﻿using Banco.CapaDatos;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
+﻿using System;
 
 namespace Banco.CapaPresentacion
 {
-    public partial class Menu : System.Web.UI.Page
+    public partial class Menu : PaginaPrivada
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
-           
-
+            // El menú está en Site.Master y cambia según el rol
+            Response.Redirect("Inicio.aspx");
         }
-        
-        
     }
 }

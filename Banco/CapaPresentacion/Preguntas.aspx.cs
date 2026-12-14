@@ -7,7 +7,7 @@ using System.Web.UI.WebControls;
 
 namespace Banco.CapaPresentacion
 {
-    public partial class Preguntas : System.Web.UI.Page
+    public partial class Preguntas : PaginaPrivada
     {
         // Cada usuario conserva su avance en ViewState (nada es static)
         private int Indice

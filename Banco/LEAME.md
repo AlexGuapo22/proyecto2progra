@@ -18,12 +18,15 @@ Aplicación web (ASP.NET Web Forms, C#, .NET Framework 4.7.2) con inicio de sesi
 
 ### Páginas (CapaPresentacion)
 
-- Inicio.aspx: bienvenida con el nombre del usuario y botón para salir.
+- Site.Master: página maestra con el menú (cambia según el rol), el nombre del usuario y "Cerrar sesión".
+- PaginaPrivada.cs: las páginas internas heredan de PaginaPrivada (exige sesión) o PaginaAdmin (exige rol Administrador).
+- Inicio.aspx: bienvenida con el nombre y el rol del usuario.
 - Preguntas.aspx: el examen, una pregunta a la vez, con botones Anterior y Siguiente.
 -Notafinal.aspx: nota de 0 a 100.
-- WebForm1.aspx: segunda pantalla de inicio de sesión, a la que se llega al salir.
-- Menu.aspx: menú de navegación.
-- Clientes.aspx: administración de clientes (**no funciona**, ver Pendientes).
+- Menu.aspx: redirige a Inicio (el menú ahora está en Site.Master).
+- Clientes.aspx: administración de clientes, solo para el rol Administrador (la tabla todavía no existe, ver Pendientes).
+
+Todos los estilos están en una sola hoja externa: `css/Site.css` (login con animaciones, menú adaptable a celular y examen).
 
 ## Base de datos
 
@@ -39,12 +42,14 @@ Requisitos: Visual Studio con desarrollo web de ASP.NET, SQL Server (por ejemplo
 
 1. En SSMS, cree una base vacía llamada "Examen".
 2. Ejecute "ExamenFinal.sql" dentro de esa base.
-3. Cree un usuario para entrar (el script no incluye ninguno):
-   
-   sql
-   INSERT INTO Usuario (correo, clave, idRol, idPersona)
-   VALUES ('sofia@banco.com', '1234', 1, 1);
-   
+3. El script ya crea dos usuarios de prueba:
+
+   | Correo | Clave | Rol |
+   |---|---|---|
+   | sofia@uh.com | 1234 | Administrador |
+   | maria@uh.com | 1234 | Estudiante |
+
+   Las claves del script están en texto plano solo para poder cargarlas. En el primer inicio de sesión, la aplicación las cambia por un hash PBKDF2 (SHA-256 con sal), así que en la tabla ya no queda la clave legible.
 
 4. En Banco/Web.config, cambie CURLING\SQLEXPRESS por el nombre de su servidor.
 5. Abra Banco.slnx, marque Login.aspx como página de inicio y ejecute.
@@ -55,9 +60,14 @@ Inicie sesión, seleccione Examen en el menú, responda las preguntas y pulse **
 # Pendientes y limitaciones
 
  Clientes.aspx usa la tabla cliente y los procedimientos sp_ingresar, sp_modificar y sp_eliminar, que no existen en esta base.
- Las contraseñas se guardan y comparan en texto plano. Sirve para pruebas, no para un sistema real.
- El nombre y correo del usuario se guardan en variables static, así que se comparten entre sesiones simultáneas.
- Las páginas internas no comprueban que el usuario haya iniciado sesión.
+
+## Inicio de sesión y seguridad
+
+- Las claves se guardan con hash PBKDF2 (`CapaLogica/Seguridad.cs`). Si un usuario todavía tiene la clave en texto plano, se migra al hash cuando inicia sesión.
+- Al entrar, el usuario (id, correo, nombre y rol) se guarda en la sesión de ASP.NET: `Session["usuario"]`. La sesión vence a los 20 minutos sin uso.
+- Sin sesión, cualquier página interna redirige al login. Clientes.aspx solo la ve el rol Administrador; un estudiante que la abre vuelve al inicio con un aviso.
+- Si falla el inicio de sesión, el mensaje es siempre "Correo o contraseña incorrectos.": no dice cuál de los dos falló.
+- "Cerrar sesión" (en el menú) borra la sesión y vuelve al login.
 
 # Recursos consultados
 
