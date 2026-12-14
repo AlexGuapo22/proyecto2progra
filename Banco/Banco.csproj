@@ -76,7 +76,11 @@
     <Content Include="CapaPresentacion\Site.Master" />
     <Content Include="css\Site.css" />
     <Content Include="Imagenes\fondos institucionales_Mesa de trabajo 1 copia 4.png" />
+<<<<<<< HEAD
     <Content Include="js\login.js" />
+=======
+    <Content Include="Imagenes\homeicono.png" />
+>>>>>>> db1034ed1020605c39da8a0074de378e0c7db1ae
     <Content Include="Login.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>

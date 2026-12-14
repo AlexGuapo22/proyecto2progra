@@ -1,0 +1,54 @@
+# Compila y prueba el proyecto en Windows, igual que en Visual Studio:
+# MSBuild, compilación de las páginas ASPX, base de datos en SQL Server LocalDB
+# y prueba del sitio en IIS Express (login, menú por rol, examen y nota).
+name: Compilar y probar en Windows
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - uses: NuGet/setup-nuget@v2
+
+      - name: Restaurar paquetes NuGet
+        run: nuget restore Banco\packages.config -PackagesDirectory packages
+
+      - name: Compilar el proyecto (MSBuild / Visual Studio)
+        run: msbuild Banco\Banco.csproj /t:Rebuild /p:Configuration=Debug /v:minimal
+
+      - name: Compilar las páginas ASPX (aspnet_compiler)
+        run: |
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\aspnet_compiler.exe" -v / -p "$pwd\Banco" -errorstack "$env:RUNNER_TEMP\precompilado"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Instalar SQL Server LocalDB
+        uses: potatoqualitee/mssqlsuite@v1.8
+        with:
+          install: localdb, sqlclient
+
+      - name: Crear la base Examen con ExamenFinal.sql
+        run: |
+          $srv = "(localdb)\MSSQLLocalDB"
+          sqllocaldb start MSSQLLocalDB
+          # Copia en UTF-16 para que sqlcmd lea bien las tildes del script
+          Get-Content Banco\basedatos\ExamenFinal.sql -Encoding UTF8 | Set-Content "$env:RUNNER_TEMP\ExamenFinal.sql" -Encoding Unicode
+          sqlcmd -S $srv -b -i "$env:RUNNER_TEMP\ExamenFinal.sql"
+          if ($LASTEXITCODE) { exit 1 }
+          sqlcmd -S $srv -d Examen -b -Q "SELECT (SELECT COUNT(*) FROM Pregunta) AS preguntas, (SELECT COUNT(*) FROM Respuesta) AS respuestas, (SELECT COUNT(*) FROM Usuario) AS usuarios"
+          if ($LASTEXITCODE) { exit 1 }
+
+      - name: Probar el sitio en IIS Express
+        run: |
+          if (-not (Test-Path "$env:ProgramFiles\IIS Express\iisexpress.exe")) { choco install iisexpress -y --no-progress }
+          # En la nube se usa LocalDB en vez de SQLEXPRESS (solo para esta prueba, no se sube)
+          (Get-Content Banco\Web.config -Encoding UTF8) -replace '\.\\SQLEXPRESS', '(localdb)\MSSQLLocalDB' | Set-Content Banco\Web.config -Encoding UTF8
+          powershell -ExecutionPolicy Bypass -File pruebas\PruebasWeb.ps1
+          if ($LASTEXITCODE) { exit 1 }
