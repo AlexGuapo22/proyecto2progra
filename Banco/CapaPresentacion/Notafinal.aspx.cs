@@ -20,6 +20,8 @@ namespace Banco.CapaPresentacion
             }
 
             lblNotaFinal.Text = Session["nota"].ToString();
+            gvHistorial.DataSource = Intento_Logica.Historial(Usuario.IdUsuario);
+            gvHistorial.DataBind();
         }
     }
 }

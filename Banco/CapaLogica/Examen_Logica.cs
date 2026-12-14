@@ -25,7 +25,7 @@ namespace Banco.CapaLogica
 
                 using (Conn = DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("ListarPregunta", Conn)
+                    SqlCommand cmd = new SqlCommand("ListarPreguntaExamen", Conn)
                     {
                         CommandType = CommandType.StoredProcedure
                     };
@@ -66,8 +66,8 @@ namespace Banco.CapaLogica
 
                 using (Conn = DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("SELECT idRespuesta, Descripcion, Correcta FROM Respuesta WHERE idPregunta = @codigopregunta ORDER BY idRespuesta", Conn);
-                    cmd.Parameters.Add(new SqlParameter("@codigopregunta", codigoPregunta));
+                    SqlCommand cmd = Datos.Comando("ListarRespuestaPorPregunta", Conn,
+                        new Dictionary<string, object> { { "@idPregunta", codigoPregunta } });
                     using (SqlDataReader reader = cmd.ExecuteReader())
                     {
                         while (reader.Read())

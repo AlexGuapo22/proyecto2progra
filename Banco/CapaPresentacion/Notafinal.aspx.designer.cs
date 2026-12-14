@@ -23,5 +23,6 @@ namespace Banco.CapaPresentacion
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblNotaFinal;
+        protected global::System.Web.UI.WebControls.GridView gvHistorial;
     }
 }

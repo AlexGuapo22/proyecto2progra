@@ -1,4 +1,4 @@
-<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Banco.CapaPresentacion.Site" %>
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Banco.CapaPresentacion.Site" %>
 
 <!DOCTYPE html>
 
@@ -28,7 +28,7 @@
                         <li><a href="<%: ResolveUrl("~/CapaPresentacion/Inicio.aspx") %>" class="<%: Activo("Inicio.aspx") %>">Inicio</a></li>
                         <li><a href="<%: ResolveUrl("~/CapaPresentacion/Preguntas.aspx") %>" class="<%: Activo("Preguntas.aspx") %>">Examen</a></li>
                         <asp:PlaceHolder ID="phAdmin" runat="server" Visible="false">
-                            <li><a href="<%: ResolveUrl("~/CapaPresentacion/Clientes.aspx") %>" class="<%: Activo("Clientes.aspx") %>">Clientes</a></li>
+                            <li><a href="<%: ResolveUrl("~/CapaPresentacion/Mantenimiento.aspx") %>" class="<%: Activo("Mantenimiento.aspx") %>">Mantenimiento</a></li>
                         </asp:PlaceHolder>
                     </ul>
 

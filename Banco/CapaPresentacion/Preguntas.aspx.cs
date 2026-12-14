@@ -110,7 +110,9 @@ namespace Banco.CapaPresentacion
                 }
             }
 
-            Session["nota"] = Math.Round(aciertos * 100.0 / preguntas.Count, 2);
+            double nota = Math.Round(aciertos * 100.0 / preguntas.Count, 2);
+            Intento_Logica.Guardar(Usuario.IdUsuario, preguntas, Elegidas, nota);
+            Session["nota"] = nota;
             Response.Redirect("Notafinal.aspx");
         }
 

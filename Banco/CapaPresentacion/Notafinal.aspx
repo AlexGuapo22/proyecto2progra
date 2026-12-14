@@ -12,4 +12,6 @@
             <a class="boton boton-primario" href="Preguntas.aspx">Repetir examen</a>
         </div>
     </section>
+    <h2>Mis intentos</h2>
+    <asp:GridView ID="gvHistorial" runat="server" CellPadding="6" />
 </asp:Content>

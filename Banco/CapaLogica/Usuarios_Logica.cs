@@ -28,16 +28,9 @@ namespace Banco.CapaLogica
                 UsuarioSesion usuario = null;
                 string claveGuardada = null;
 
-                using (SqlCommand comando = new SqlCommand(
-                    "SELECT u.idUsuario, u.correo, u.clave, u.idRol, r.Descripcion AS rol, p.nombre " +
-                    "FROM Usuario u " +
-                    "INNER JOIN Persona p ON p.idPersona = u.idPersona " +
-                    "INNER JOIN Roles r ON r.idRol = u.idRol " +
-                    "WHERE u.correo = @correo", conexion))
+                using (SqlCommand comando = Datos.Comando("ValidarLogin", conexion,
+                    new Dictionary<string, object> { { "@correo", correo.Trim() } }))
                 {
-                    // Usar parámetros evita inyección SQL
-                    comando.Parameters.AddWithValue("@correo", correo.Trim());
-
                     using (SqlDataReader registro = comando.ExecuteReader())
                     {
                         if (registro.Read())
@@ -62,13 +55,8 @@ namespace Banco.CapaLogica
 
                 if (Seguridad.EsTextoPlano(claveGuardada))
                 {
-                    using (SqlCommand actualizar = new SqlCommand(
-                        "UPDATE Usuario SET clave = @clave WHERE idUsuario = @id", conexion))
-                    {
-                        actualizar.Parameters.AddWithValue("@clave", Seguridad.HashearClave(clave));
-                        actualizar.Parameters.AddWithValue("@id", usuario.IdUsuario);
-                        actualizar.ExecuteNonQuery();
-                    }
+                    Datos.Ejecutar("ActualizarClave", new Dictionary<string, object>
+                        { { "@idUsuario", usuario.IdUsuario }, { "@clave", Seguridad.HashearClave(clave) } });
                 }
 
                 return usuario;
