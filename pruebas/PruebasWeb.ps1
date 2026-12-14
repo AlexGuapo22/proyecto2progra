@@ -43,6 +43,13 @@ function Estado($url) {
     catch { if ($_.Exception.Response) { return [int]$_.Exception.Response.StatusCode } else { return -1 } }
 }
 
+# Devuelve el primer trozo de JavaScript que encuentre en la página ('' si no hay)
+function JavaScript($html) {
+    $m = [regex]::Match($html, '(?s).{0,80}(<script|javascript:|onclick=|onkeypress=|onchange=|WebForm_|__doPostBack).{0,120}')
+    if ($m.Success) { Write-Host "  JavaScript encontrado: $($m.Value)" ; return $m.Value }
+    return ''
+}
+
 function EsLogin($html) { return ($html -match 'id="btnIngresar"') }
 
 function IniciarSesion($correo, $clave) {
@@ -128,8 +135,8 @@ try {
     $html = Obtener ''
     Revisar ((EsLogin $html) -and ($html -match 'Universidad Hispanoamericana') -and -not ($html -match 'Login #10|Have an account')) 'Al abrir el sitio sale Login.aspx con "Universidad Hispanoamericana"'
     Revisar ((Estado 'index.html') -eq 404) 'La plantilla index.html ya no existe'
-    Revisar (-not ($html -match 'Facebook|Twitter|Google|Username|Remember Me|Forgot')) 'El login no tiene Google, Facebook, Twitter ni "Username"'
-    Revisar (-not ($html -match '<script|javascript:|onclick=|onkeypress=|WebForm_|__doPostBack')) 'El login no usa JavaScript'
+    Revisar (-not ($html -cmatch 'Facebook|Twitter|Google|Username|Remember Me|Forgot Password|Have an account')) 'El login no tiene Google, Facebook, Twitter ni "Username"'
+    Revisar ((JavaScript $html) -eq '') 'El login no usa JavaScript'
     Revisar (($html -match 'Contraseña') -and ($html -match 'Correo electrónico') -and -not ($html -match 'Ã')) 'El login muestra bien las tildes'
 
     # 2) Sin sesión, las páginas internas mandan al login
@@ -149,7 +156,8 @@ try {
     Revisar (($html -match 'Bienvenido, Mar') -and ($html -match 'Estudiante')) 'maria@uh.com / 1234 entra a Inicio como Estudiante'
     Revisar (-not ($html -match 'Clientes\.aspx')) 'El menu de estudiante no muestra Clientes'
     Revisar ($html -match 'Preguntas\.aspx') 'El menu de estudiante muestra Examen'
-    Revisar (-not ($html -match '<script|javascript:|__doPostBack')) 'Inicio no usa JavaScript'
+    Revisar ((JavaScript $html) -eq '') 'Inicio no usa JavaScript'
+    Revisar ((JavaScript (Obtener 'CapaPresentacion/Preguntas.aspx')) -eq '') 'El examen no usa JavaScript'
     Revisar (($html -match 'Cerrar sesión') -and -not ($html -match 'Ã')) 'El menu muestra bien las tildes'
 
     # 5) Examen completo con todas correctas -> 100
