@@ -77,7 +77,6 @@
     <Content Include="css\Site.css" />
     <Content Include="Imagenes\fondos institucionales_Mesa de trabajo 1 copia 4.png" />
     <Content Include="Imagenes\homeicono.png" />
-    <Content Include="Imagenes\fondo-login.jpg" />
     <Content Include="Login.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>

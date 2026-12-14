@@ -10,9 +10,17 @@
     <link rel="stylesheet" href="css/Site.css" />
 </head>
 <body class="login-page">
-    <%-- Página sin JavaScript: solo HTML, CSS y controles de ASP.NET.
-         El botón "Ingresar" envía el formulario al servidor y Login.aspx.cs
-         valida el correo y la contraseña en la base con Usuarios_Logica. --%>
+    <%-- Sin JavaScript: solo HTML, CSS y controles de ASP.NET. "Ingresar" envía el formulario
+         y Login.aspx.cs valida el correo y la contraseña en la base. --%>
+
+    <!-- Fondo animado (solo decoración) -->
+    <div class="login-fondo" aria-hidden="true">
+        <span class="burbuja b1"></span>
+        <span class="burbuja b2"></span>
+        <span class="burbuja b3"></span>
+        <span class="burbuja b4"></span>
+    </div>
+
     <main class="login-contenedor">
         <form id="form1" runat="server" class="login-tarjeta">
 
@@ -31,15 +39,15 @@
             </asp:Panel>
 
             <div class="campo">
-                <label class="campo-label" for="txtusuario">Correo electrónico</label>
                 <asp:TextBox runat="server" ID="txtusuario" CssClass="campo-input" TextMode="Email"
-                    placeholder="nombre@uh.com" autocomplete="username" MaxLength="50" required="required" />
+                    placeholder=" " autocomplete="username" MaxLength="50" required="required" />
+                <label class="campo-label" for="txtusuario">Correo electrónico</label>
             </div>
 
-            <div class="campo">
-                <label class="campo-label" for="txtcontrasena">Contraseña</label>
+            <div class="campo campo-clave">
                 <asp:TextBox runat="server" ID="txtcontrasena" CssClass="campo-input" TextMode="Password"
-                    placeholder="Contraseña" autocomplete="current-password" MaxLength="100" required="required" />
+                    placeholder=" " autocomplete="current-password" required="required" />
+                <label class="campo-label" for="txtcontrasena">Contraseña</label>
             </div>
 
             <asp:Button runat="server" ID="btnIngresar" Text="Ingresar" CssClass="boton boton-primario boton-bloque" OnClick="btnIngresar_Click" />
